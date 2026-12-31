@@ -1,109 +1,293 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff0f5">
+<title>A Little Surprise For You ✨</title>
 
-<title>Question</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
 <style>
 
-body{
-margin:0;
-font-family: -apple-system,BlinkMacSystemFont,Segoe UI,Roboto;
-background:linear-gradient(135deg,#ff7eb3,#ff758c);
-height:100vh;
-display:flex;
-justify-content:center;
-align-items:center;
-overflow:hidden;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-.card{
-background:white;
-width:92%;
-max-width:380px;
-border-radius:24px;
-padding:35px;
-box-shadow:0 20px 60px rgba(0,0,0,0.25);
-text-align:center;
-animation:cardEnter 0.6s ease;
+body {
+    min-height: 100vh;
+    min-height: 100svh;
+    font-family: 'DM Sans', sans-serif;
+    background: linear-gradient(135deg, #fff0f5, #eeeaff, #e8f5ff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    color: #594d64;
+    padding: 18px;
+    transition: background 1.5s ease;
 }
 
-@keyframes cardEnter{
-0%{transform:scale(.7);opacity:0}
-100%{transform:scale(1);opacity:1}
+/* BACKGROUND DECORATIONS */
+
+.background {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
 }
 
-.profile{
-width:90px;
-height:90px;
-border-radius:50%;
-background:#ffd6e7;
-margin:auto;
-margin-bottom:15px;
-display:flex;
-align-items:center;
-justify-content:center;
-font-size:40px;
+.star {
+    position: absolute;
+    bottom: -30px;
+    animation: float 10s linear forwards;
+    opacity: .7;
 }
 
-h1{
-font-size:20px;
-color:#ff2e75;
-line-height:1.4;
+@keyframes float {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    15% { opacity: .7; }
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
 }
 
-.message{
-margin-top:10px;
-color:#666;
-height:24px;
-font-style:italic;
+/* MAIN CARD */
+
+.card {
+    width: 100%;
+    max-width: 440px;
+    max-height: 90vh;
+    max-height: 90svh;
+    overflow-y: auto;
+    scrollbar-width: none;
+    padding: 36px 27px;
+    background: rgba(255,255,255,.86);
+    border: 1px solid rgba(255,255,255,.9);
+    border-radius: 28px;
+    box-shadow: 0 15px 50px rgba(139,111,163,.15);
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    transition: all 1.2s ease;
 }
 
-.buttons{
-margin-top:25px;
+.card::-webkit-scrollbar {
+    display: none;
 }
 
-button{
-border:none;
-border-radius:30px;
-padding:14px 26px;
-font-size:17px;
-cursor:pointer;
-margin:8px;
-transition:0.25s;
+h1, h2 {
+    font-family: 'Playfair Display', serif;
+    color: #936d9f;
 }
 
-#yes{
-background:#ff2e75;
-color:white;
-box-shadow:0 10px 30px rgba(255,46,117,0.4);
+h1 {
+    font-size: 32px;
+    line-height: 1.3;
+    margin-bottom: 15px;
 }
 
-#no{
-background:#eee;
-position:absolute;
+h2 {
+    font-size: 25px;
+    margin-bottom: 16px;
 }
 
-.heart{
-position:fixed;
-bottom:-20px;
-font-size:24px;
-animation:float 5s linear infinite;
+p {
+    font-size: 15px;
+    line-height: 1.85;
+    margin-bottom: 15px;
+    color: #776b80;
 }
 
-@keyframes float{
-0%{transform:translateY(0)}
-100%{transform:translateY(-900px)}
+.illustration {
+    font-size: 55px;
+    margin-bottom: 18px;
+    animation: bounce 2s infinite;
 }
 
-canvas{
-position:fixed;
-top:0;
-left:0;
-pointer-events:none;
+@keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+/* BUTTONS */
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+button {
+    border: none;
+    padding: 14px 23px;
+    border-radius: 30px;
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: transform .2s, background .2s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+}
+
+.primary {
+    color: white;
+    background: #b994c9;
+    box-shadow: 0 5px 15px #b994c955;
+}
+
+.primary:hover {
+    background: #a780bb;
+}
+
+.secondary {
+    background: #f3eaf6;
+    color: #8c7297;
+}
+
+/* SCREENS */
+
+.screen {
+    display: none;
+    animation: show .7s ease;
+}
+
+.screen.active {
+    display: block;
+}
+
+@keyframes show {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.message {
+    background: #fff7fb;
+    border-radius: 18px;
+    padding: 18px;
+    margin: 18px 0;
+    border: 1px solid #f4e5f1;
+}
+
+.message p:last-child {
+    margin-bottom: 0;
+}
+
+.small {
+    font-size: 12px;
+    color: #b19cb9;
+    margin-top: 22px;
+}
+
+.signature {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: #a77fb0;
+    font-size: 18px;
+    margin-top: 18px;
+}
+
+/* CELEBRATION MODE */
+
+body.celebration-mode {
+    background: #050510;
+}
+
+body.celebration-mode .background {
+    opacity: 0;
+}
+
+body.celebration-mode .card {
+    background: rgba(17,17,34,.88);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,215,150,.3);
+    box-shadow:
+        0 0 35px rgba(170,100,255,.18),
+        0 0 70px rgba(255,190,100,.12);
+}
+
+body.celebration-mode h1,
+body.celebration-mode h2 {
+    color: #ffd98b;
+    text-shadow: 0 0 15px rgba(255,200,100,.35);
+}
+
+body.celebration-mode p {
+    color: #eee5f5;
+}
+
+body.celebration-mode .message {
+    background: rgba(255,255,255,.055);
+    border: 1px solid rgba(255,215,150,.2);
+}
+
+body.celebration-mode .message p {
+    color: #f4eaf7;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+body.celebration-mode .signature {
+    color: #f5c6e9;
+}
+
+body.celebration-mode .small {
+    color: #c4a9d8;
+}
+
+body.celebration-mode .illustration {
+    animation: celebrationBounce 1.5s infinite;
+}
+
+@keyframes celebrationBounce {
+    0%,100% { transform: scale(1) rotate(0deg); }
+    50% { transform: scale(1.12) rotate(5deg); }
+}
+
+/* FIREWORKS CANVAS */
+
+#confetti {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 3;
+}
+
+@media(max-width:400px) {
+    .card {
+        padding: 28px 19px;
+    }
+    h1 { font-size: 28px; }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
 }
 
 </style>
@@ -111,143 +295,484 @@ pointer-events:none;
 
 <body>
 
-<canvas id="fireworks"></canvas>
+<div class="background" id="background"></div>
 
-<div class="card" id="card">
+<canvas id="confetti"></canvas>
 
-<div class="profile">😊</div>
+<div class="card">
 
-<h1>
-Should this awesome guy who really like you and sent you this link get a fair chance to know you better and take you out on a date?😄
-</h1>
+    <!-- SCREEN 1: INTRODUCTION -->
 
-<div class="message" id="msg"></div>
+    <section class="screen active" id="screen1">
 
-<div class="buttons">
-<button id="yes" onclick="yesClicked()">Yes ✔️</button>
-<button id="no">No ❌</button>
+        <div class="illustration">🙃✨</div>
+
+        <h1>Wait a second!</h1>
+
+        <p>
+            Hey, you! 😊
+            <br>
+            Before you disappear into the New Year...
+        </p>
+
+        <p>
+            I have something very small for you.
+            Don't worry, no lengthy speeches. 😂
+        </p>
+
+        <div class="buttons">
+            <button class="primary" onclick="next(2)">
+                Okay, I'm listening 👀
+            </button>
+        </div>
+
+        <div class="small">
+            Just a few seconds, promise! 🌷
+        </div>
+
+    </section>
+
+
+    <!-- SCREEN 2: INTERACTION -->
+
+    <section class="screen" id="screen2">
+
+        <div class="illustration">🎀</div>
+
+        <h2>First things first...</h2>
+
+        <p>
+            You've made it through another year!
+            That's already something worth celebrating.
+        </p>
+
+        <p>
+            But I have one important question...
+        </p>
+
+        <h2 style="font-size:23px;">
+            Ready for a tiny surprise? 🥺
+        </h2>
+
+        <div class="buttons">
+
+            <button class="primary" onclick="next(3)">
+                YES! 💗
+            </button>
+
+            <button class="secondary" onclick="notYet()">
+                Not sure 🤔
+            </button>
+
+        </div>
+
+        <div class="small" id="hint">
+            Choose wisely. Just kidding. 😂
+        </div>
+
+    </section>
+
+
+    <!-- SCREEN 3: BUILD-UP -->
+
+    <section class="screen" id="screen3">
+
+        <div class="illustration">🥳✨</div>
+
+        <h2>Yay! You made it!</h2>
+
+        <p>
+            Okay, technically this isn't a big surprise.
+            But I did put a little thought into it.
+        </p>
+
+        <div class="message">
+
+            <p>
+                Some people just deserve a little extra
+                happiness in their day.
+            </p>
+
+            <p>
+                And I thought you could use a little
+                reminder of that today. 😊
+            </p>
+
+        </div>
+
+        <p>Now, one last thing...</p>
+
+        <div class="buttons">
+
+            <button class="primary" onclick="celebrate()">
+                Open your wish 💌
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- SCREEN 4: FINAL PERSONALIZED MESSAGE -->
+
+    <section class="screen" id="screen4">
+
+        <div class="illustration">🥂✨</div>
+
+        <h1>Happy New Year 2027!</h1>
+
+        <p style="color:#f5dba9;">
+            A little wish, especially for you. 🌷
+        </p>
+
+        <div class="message">
+
+            <p>
+                Well, look who's stepping into another year! ✨
+            </p>
+
+            <p>
+                I genuinely hope 2027 brings you all the
+                happiness you deserve, a bunch of unexpected
+                adventures, beautiful memories and countless
+                little moments that make you smile.
+            </p>
+
+            <p>
+                May you achieve the things you've been
+                working towards, meet wonderful people,
+                laugh a little louder and find happiness
+                even in the simplest of days.
+            </p>
+
+            <p>
+                And if the year ever gets a little difficult,
+                I hope it gives you twice as many reasons
+                to smile afterwards.
+            </p>
+
+            <p>
+                You seem like someone who deserves a little
+                extra sunshine, so here's wishing that
+                2027 is especially kind to you. 🌻
+            </p>
+
+            <p>
+                Keep being your wonderful self, take care
+                and don't forget to smile!
+            </p>
+
+        </div>
+
+        <h2 style="font-size:23px;">
+            Here's to 365 new chances
+            to make beautiful memories. 🥂
+        </h2>
+
+        <div class="signature">
+            Wishing you the loveliest year ahead! ❤️
+        </div>
+
+        <div class="small">
+            Made with a little thought and lots of good wishes.
+        </div>
+
+    </section>
+
 </div>
 
-</div>
 
 <script>
 
-let yes=document.getElementById("yes");
-let no=document.getElementById("no");
-let msg=document.getElementById("msg");
+/* SCREEN NAVIGATION */
 
-let scale=1;
+function next(number) {
 
-let teasing=[
-"Are you sure? 😏",
-"Think again...",
-"Don't break his heart 🥺",
-"You know you want to press YES",
-"Give him a chance 😄",
-"You can't escape that easily!"
-];
+    document.querySelectorAll('.screen').forEach(screen => {
+        screen.classList.remove('active');
+    });
 
-function moveNo(){
-
-let x=Math.random()*(window.innerWidth-100);
-let y=Math.random()*(window.innerHeight-50);
-
-no.style.left=x+"px";
-no.style.top=y+"px";
-
-scale+=0.35;
-yes.style.transform="scale("+scale+")";
-
-msg.innerHTML=teasing[Math.floor(Math.random()*teasing.length)];
+    document.getElementById('screen' + number).classList.add('active');
 
 }
 
-no.addEventListener("mouseover",moveNo);
-no.addEventListener("click",moveNo);
-no.addEventListener("touchstart",moveNo);
 
-function yesClicked(){
+/* PLAYFUL BUTTON */
 
-document.getElementById("card").innerHTML=
-"<h1>🎉 Good choice!</h1><p>Thank you!! Promise i won't let you down!!😇</p>";
+let attempts = 0;
 
-startFireworks();
-hearts();
+function notYet() {
 
-}
+    const messages = [
+        "Come on, it's just a tiny surprise! 🥺",
+        "I promise it's not a maths exam. 😂",
+        "Last chance to be curious! 👀",
+        "Okay okay, no pressure. But it's cute! 🌷"
+    ];
 
-function hearts(){
+    document.getElementById('hint').textContent =
+        messages[Math.min(attempts, messages.length - 1)];
 
-setInterval(()=>{
-
-let h=document.createElement("div");
-h.className="heart";
-h.innerHTML="🎉";
-
-h.style.left=Math.random()*100+"vw";
-h.style.fontSize=(Math.random()*20+20)+"px";
-
-document.body.appendChild(h);
-
-setTimeout(()=>h.remove(),5000);
-
-},200);
+    attempts++;
 
 }
 
-const canvas=document.getElementById("fireworks");
-const ctx=canvas.getContext("2d");
 
-canvas.width=window.innerWidth;
-canvas.height=window.innerHeight;
+/* FLOATING STARS */
 
-let particles=[];
+const background = document.getElementById('background');
 
-function createFirework(){
+function createStar() {
 
-let x=Math.random()*canvas.width;
-let y=Math.random()*canvas.height/2;
+    const star = document.createElement('div');
 
-for(let i=0;i<80;i++){
+    star.className = 'star';
 
-particles.push({
-x:x,
-y:y,
-angle:Math.random()*2*Math.PI,
-speed:Math.random()*5+2,
-life:100
-});
+    star.textContent = [
+        '✨','⭐','🌸','💗','✦','🎀'
+    ][Math.floor(Math.random() * 6)];
 
-}
+    star.style.left = Math.random() * 100 + '%';
+    star.style.fontSize = (12 + Math.random() * 20) + 'px';
+    star.style.animationDuration = (7 + Math.random() * 8) + 's';
+
+    background.appendChild(star);
+
+    setTimeout(() => star.remove(), 15000);
 
 }
 
-function update(){
+setInterval(createStar, 500);
 
-ctx.clearRect(0,0,canvas.width,canvas.height);
 
-particles.forEach((p,i)=>{
+/* FIREWORKS AND CONFETTI */
 
-p.x+=Math.cos(p.angle)*p.speed;
-p.y+=Math.sin(p.angle)*p.speed;
-p.life--;
+let animationId = null;
+let celebrationRunning = false;
 
-ctx.fillStyle="hsl("+Math.random()*360+",100%,60%)";
-ctx.fillRect(p.x,p.y,3,3);
+function celebrate() {
 
-if(p.life<=0)particles.splice(i,1);
+    if (celebrationRunning) return;
 
-});
+    celebrationRunning = true;
 
-requestAnimationFrame(update);
+    next(4);
 
-}
+    document.body.classList.add('celebration-mode');
 
-function startFireworks(){
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
 
-setInterval(createFirework,600);
+    let width = window.innerWidth;
+    let height = window.innerHeight;
 
-update();
+    function resize() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width;
+        canvas.height = height;
+    }
+
+    resize();
+
+    const colors = [
+        '#ffcf70',
+        '#ff70b8',
+        '#a879ff',
+        '#70dfff',
+        '#ffffff',
+        '#ff5555',
+        '#ffe7a3'
+    ];
+
+    const confetti = [];
+    const fireworks = [];
+
+    /* CONFETTI */
+
+    for (let i = 0; i < 240; i++) {
+
+        confetti.push({
+
+            x: Math.random() * width,
+            y: -Math.random() * height,
+
+            vx: (Math.random() - .5) * 2,
+            vy: 2 + Math.random() * 4,
+
+            size: 3 + Math.random() * 5,
+            rotation: Math.random() * 360,
+            rotationSpeed: (Math.random() - .5) * 8,
+
+            color: colors[Math.floor(Math.random() * colors.length)]
+
+        });
+
+    }
+
+
+    /* FIREWORK EXPLOSION */
+
+    function createFirework(x, y) {
+
+        const color =
+            colors[Math.floor(Math.random() * colors.length)];
+
+        const count = 85;
+
+        for (let i = 0; i < count; i++) {
+
+            const angle = (Math.PI * 2 * i) / count;
+            const speed = 1.5 + Math.random() * 4.5;
+
+            fireworks.push({
+
+                x: x,
+                y: y,
+
+                vx: Math.cos(angle) * speed,
+                vy: Math.sin(angle) * speed,
+
+                alpha: 1,
+                size: 1.5 + Math.random() * 2.5,
+
+                color: color,
+                gravity: 0.035
+
+            });
+
+        }
+
+    }
+
+
+    /* ANIMATION LOOP */
+
+    let frame = 0;
+    let lastLaunch = 0;
+
+    function animate() {
+
+        ctx.clearRect(0, 0, width, height);
+
+
+        // Draw falling confetti
+
+        confetti.forEach(p => {
+
+            p.x += p.vx;
+            p.y += p.vy;
+
+            p.rotation += p.rotationSpeed;
+
+            ctx.save();
+
+            ctx.translate(p.x, p.y);
+
+            ctx.rotate(p.rotation * Math.PI / 180);
+
+            ctx.fillStyle = p.color;
+
+            ctx.fillRect(
+                -p.size / 2,
+                -p.size / 2,
+                p.size,
+                p.size * 1.8
+            );
+
+            ctx.restore();
+
+            if (p.y > height + 10) {
+
+                p.y = -10;
+                p.x = Math.random() * width;
+
+            }
+
+        });
+
+
+        // Draw fireworks particles
+
+        for (let i = fireworks.length - 1; i >= 0; i--) {
+
+            const p = fireworks[i];
+
+            p.x += p.vx;
+            p.y += p.vy;
+
+            p.vy += p.gravity;
+
+            p.vx *= 0.99;
+            p.vy *= 0.99;
+
+            p.alpha -= 0.009;
+
+            ctx.save();
+
+            ctx.globalAlpha = Math.max(0, p.alpha);
+
+            ctx.shadowBlur = 14;
+            ctx.shadowColor = p.color;
+
+            ctx.fillStyle = p.color;
+
+            ctx.beginPath();
+
+            ctx.arc(
+                p.x,
+                p.y,
+                p.size,
+                0,
+                Math.PI * 2
+            );
+
+            ctx.fill();
+
+            ctx.restore();
+
+            if (p.alpha <= 0) {
+                fireworks.splice(i, 1);
+            }
+
+        }
+
+
+        // Launch new fireworks
+
+        if (frame - lastLaunch > 38) {
+
+            createFirework(
+
+                50 + Math.random() * Math.max(1, width - 100),
+
+                50 + Math.random() * (height * 0.5)
+
+            );
+
+            lastLaunch = frame;
+
+        }
+
+
+        // Opening fireworks burst
+
+        if (frame === 3 || frame === 12 || frame === 22) {
+
+            createFirework(width * 0.25, height * 0.28);
+
+            createFirework(width * 0.75, height * 0.35);
+
+        }
+
+
+        frame++;
+
+        animationId = requestAnimationFrame(animate);
+
+    }
+
+    animate();
 
 }
 
@@ -255,4 +780,3 @@ update();
 
 </body>
 </html>
-```
