@@ -4,11 +4,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fce4ec">
 <title>A Little New Year Surprise 💗</title>
 
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Pacifico&display=swap');
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
 
+<style>
 * {
     margin: 0;
     padding: 0;
@@ -37,7 +38,7 @@ body.celebration {
     align-items: center;
     justify-content: center;
     text-align: center;
-    animation: fadeIn 0.8s ease;
+    animation: fadeIn 0.7s ease;
 }
 
 .screen.active {
@@ -50,7 +51,7 @@ body.celebration {
     border-radius: 28px;
     background: rgba(255,255,255,0.72);
     border: 1px solid rgba(255,255,255,0.8);
-    box-shadow: 0 15px 45px rgba(104, 78, 130, 0.13);
+    box-shadow: 0 15px 45px rgba(104,78,130,0.13);
     backdrop-filter: blur(12px);
 }
 
@@ -108,13 +109,13 @@ button {
     font-weight: 600;
     background: linear-gradient(135deg, #eaa6cb, #b8a4ed);
     color: white;
-    box-shadow: 0 6px 17px rgba(174, 125, 183, 0.2);
+    box-shadow: 0 6px 17px rgba(174,125,183,0.2);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 button:hover {
     transform: translateY(-3px);
-    box-shadow: 0 9px 20px rgba(174, 125, 183, 0.3);
+    box-shadow: 0 9px 20px rgba(174,125,183,0.3);
 }
 
 button:active {
@@ -130,6 +131,8 @@ button:active {
     background: rgba(255,255,255,0.15);
     color: white;
 }
+
+/* QUESTION DESIGN */
 
 .question-number {
     display: inline-block;
@@ -169,7 +172,7 @@ button:active {
     font-weight: 500;
 }
 
-.answer:hover {
+.answer:hover:not(:disabled) {
     background: #fceaf4;
     border-color: #dba5cb;
 }
@@ -178,6 +181,11 @@ button:active {
     background: #e9d8f5;
     border: 2px solid #b58acb;
     color: #744e89;
+}
+
+.answer:disabled {
+    cursor: default;
+    opacity: 1;
 }
 
 .feedback {
@@ -205,6 +213,8 @@ button:active {
     transition: width 0.4s ease;
 }
 
+/* FINAL WISH */
+
 .final-message {
     margin-top: 22px;
     font-size: 1rem;
@@ -217,10 +227,12 @@ button:active {
     color: #f6b7dc;
 }
 
+/* FLOATING DECORATIONS */
+
 .floating {
     position: fixed;
     pointer-events: none;
-    z-index: -1;
+    z-index: 0;
     animation: floatUp linear infinite;
     opacity: 0.55;
 }
@@ -230,7 +242,11 @@ button:active {
         transform: translateY(110vh) rotate(0deg);
         opacity: 0;
     }
-    15% { opacity: 0.65; }
+
+    15% {
+        opacity: 0.65;
+    }
+
     100% {
         transform: translateY(-15vh) rotate(360deg);
         opacity: 0;
@@ -238,9 +254,18 @@ button:active {
 }
 
 @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(12px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
+
+/* FIREWORKS */
 
 #fireworks {
     position: fixed;
@@ -248,17 +273,17 @@ button:active {
     width: 100%;
     height: 100%;
     pointer-events: none;
-    z-index: 0;
+    z-index: 1;
 }
 
 .celebration .screen {
     position: relative;
-    z-index: 1;
+    z-index: 2;
 }
 
 .celebration .card {
     position: relative;
-    z-index: 2;
+    z-index: 3;
 }
 
 @media (max-width: 480px) {
@@ -274,6 +299,13 @@ button:active {
         font-size: 0.92rem;
     }
 }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
 </style>
 </head>
 
@@ -281,12 +313,13 @@ button:active {
 
 <canvas id="fireworks"></canvas>
 
-<!-- Floating decorations -->
 <div id="floatingDecorations"></div>
 
 <!-- SCREEN 1: INTRO -->
+
 <section class="screen active" id="screen1">
     <div class="card">
+
         <span class="emoji">✨</span>
 
         <h1 class="script">Wait a second!</h1>
@@ -305,13 +338,16 @@ button:active {
         <button onclick="showScreen(2)">
             Okay, I'm listening 👀
         </button>
+
     </div>
 </section>
 
 
 <!-- SCREEN 2: WELCOME -->
+
 <section class="screen" id="screen2">
     <div class="card">
+
         <span class="emoji">🥳</span>
 
         <h2>First things first...</h2>
@@ -331,11 +367,13 @@ button:active {
         </button>
 
         <p id="notSureMessage" class="feedback"></p>
+
     </div>
 </section>
 
 
 <!-- SCREEN 3: QUESTIONS -->
+
 <section class="screen" id="screen3">
     <div class="card">
 
@@ -355,15 +393,12 @@ button:active {
 
         <div class="feedback" id="answerFeedback"></div>
 
-        <button id="nextButton" style="display:none;" onclick="nextQuestion()">
-            Next question →
-        </button>
-
     </div>
 </section>
 
 
-<!-- SCREEN 4: FINAL NEW YEAR WISH -->
+<!-- SCREEN 4: FINAL WISH -->
+
 <section class="screen" id="screen4">
     <div class="card">
 
@@ -371,7 +406,7 @@ button:active {
 
         <h1 class="script">Happy New Year 2027!</h1>
 
-        <h2>A little wish especially for you, Rehal saab 🌷</h2>
+        <h2>A little wish for you, Rehal saab 🌷</h2>
 
         <div class="final-message">
 
@@ -389,9 +424,9 @@ button:active {
             </p>
 
             <p>
-                And whenever things don't go exactly as planned,
-                I hope you find the strength to keep going and
-                the courage to enjoy the journey anyway.
+                And if things don't always go exactly as planned 
+                I hope this little surprise brought a smile to your face,
+                and gave you a small moment of happiness.             
             </p>
 
             <p>
@@ -411,27 +446,34 @@ button:active {
 
 <script>
 
-/* --------------------------------
-   FLOATING BACKGROUND DECORATIONS
---------------------------------- */
+/* FLOATING DECORATIONS */
 
 const decorations = ["✨", "💗", "🌷", "⭐", "🦋", "💫"];
 
 function createFloatingDecorations() {
+
     const container = document.getElementById("floatingDecorations");
 
     for (let i = 0; i < 18; i++) {
+
         const item = document.createElement("span");
 
         item.className = "floating";
+
         item.textContent = decorations[
             Math.floor(Math.random() * decorations.length)
         ];
 
         item.style.left = Math.random() * 100 + "vw";
-        item.style.fontSize = (14 + Math.random() * 18) + "px";
-        item.style.animationDuration = (9 + Math.random() * 12) + "s";
-        item.style.animationDelay = (-Math.random() * 15) + "s";
+
+        item.style.fontSize =
+            (14 + Math.random() * 18) + "px";
+
+        item.style.animationDuration =
+            (9 + Math.random() * 12) + "s";
+
+        item.style.animationDelay =
+            (-Math.random() * 15) + "s";
 
         container.appendChild(item);
     }
@@ -440,9 +482,7 @@ function createFloatingDecorations() {
 createFloatingDecorations();
 
 
-/* --------------------------------
-   SCREEN NAVIGATION
---------------------------------- */
+/* SCREEN NAVIGATION */
 
 function showScreen(number) {
 
@@ -458,15 +498,16 @@ function showScreen(number) {
     });
 }
 
+
 function notSure() {
+
     document.getElementById("notSureMessage").textContent =
         "That's okay. The surprise isn't going anywhere. 😂";
+
 }
 
 
-/* --------------------------------
-   QUESTIONS AND ANSWERS
---------------------------------- */
+/* QUESTIONS */
 
 const questions = [
 
@@ -528,26 +569,34 @@ const questions = [
 
 let currentQuestion = 0;
 let selectedAnswers = [];
+let answerLocked = false;
+let transitionTimer = null;
 
 
-/* --------------------------------
-   START QUESTIONS
---------------------------------- */
+/* START QUESTIONS */
 
 function startQuestions() {
+
     currentQuestion = 0;
+
     selectedAnswers = [];
 
+    answerLocked = false;
+
+    clearTimeout(transitionTimer);
+
     showScreen(3);
+
     displayQuestion();
+
 }
 
 
-/* --------------------------------
-   DISPLAY QUESTION
---------------------------------- */
+/* DISPLAY QUESTION */
 
 function displayQuestion() {
+
+    answerLocked = false;
 
     const question = questions[currentQuestion];
 
@@ -562,9 +611,8 @@ function displayQuestion() {
 
     document.getElementById("answerFeedback").textContent = "";
 
-    document.getElementById("nextButton").style.display = "none";
-
-    const optionsContainer = document.getElementById("answerOptions");
+    const optionsContainer =
+        document.getElementById("answerOptions");
 
     optionsContainer.innerHTML = "";
 
@@ -573,6 +621,7 @@ function displayQuestion() {
         const button = document.createElement("button");
 
         button.className = "answer";
+
         button.textContent = answer;
 
         button.addEventListener("click", () => {
@@ -586,11 +635,13 @@ function displayQuestion() {
 }
 
 
-/* --------------------------------
-   SELECT ANSWER
---------------------------------- */
+/* SELECT ANSWER AND AUTOMATICALLY ADVANCE */
 
 function selectAnswer(index) {
+
+    if (answerLocked) return;
+
+    answerLocked = true;
 
     const question = questions[currentQuestion];
 
@@ -599,67 +650,68 @@ function selectAnswer(index) {
     const buttons = document.querySelectorAll(".answer");
 
     buttons.forEach((button, i) => {
+
         button.classList.toggle("selected", i === index);
+
         button.disabled = true;
+
     });
 
     document.getElementById("answerFeedback").textContent =
         question.reactions[index];
 
-    const nextButton = document.getElementById("nextButton");
+    transitionTimer = setTimeout(() => {
 
-    nextButton.style.display = "inline-block";
+        currentQuestion++;
 
-    if (currentQuestion === questions.length - 1) {
-        nextButton.textContent = "Open your wish 💌";
-    } else {
-        nextButton.textContent = "Next question →";
-    }
+        if (currentQuestion < questions.length) {
 
-}
+            displayQuestion();
 
+        } else {
 
-/* --------------------------------
-   NEXT QUESTION
---------------------------------- */
+            document.getElementById("progressFill").style.width = "100%";
 
-function nextQuestion() {
+            showScreen(4);
 
-    currentQuestion++;
+            startCelebration();
 
-    if (currentQuestion < questions.length) {
+        }
 
-        displayQuestion();
-
-    } else {
-
-        document.getElementById("progressFill").style.width = "100%";
-
-        showScreen(4);
-
-        startCelebration();
-
-    }
+    }, 1200);
 
 }
 
 
-/* --------------------------------
-   FIREWORKS AND CONFETTI
---------------------------------- */
+/* FIREWORKS */
 
 const canvas = document.getElementById("fireworks");
+
 const ctx = canvas.getContext("2d");
 
 let particles = [];
+
 let animationRunning = false;
 
+
 function resizeCanvas() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    canvas.width = window.innerWidth * dpr;
+
+    canvas.height = window.innerHeight * dpr;
+
+    canvas.style.width = window.innerWidth + "px";
+
+    canvas.style.height = window.innerHeight + "px";
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
 }
 
 window.addEventListener("resize", resizeCanvas);
+
 resizeCanvas();
 
 
@@ -670,17 +722,21 @@ function createFirework(x, y) {
     for (let i = 0; i < particleCount; i++) {
 
         const angle = Math.random() * Math.PI * 2;
+
         const speed = Math.random() * 5 + 1;
 
         particles.push({
 
             x: x,
+
             y: y,
 
             vx: Math.cos(angle) * speed,
+
             vy: Math.sin(angle) * speed,
 
             life: 1,
+
             size: Math.random() * 3 + 1,
 
             color: [
@@ -702,14 +758,16 @@ function animateFireworks() {
 
     if (!animationRunning) return;
 
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
 
     particles.forEach((particle, index) => {
 
         particle.x += particle.vx;
+
         particle.y += particle.vy;
 
         particle.vy += 0.035;
+
         particle.life -= 0.012;
 
         ctx.globalAlpha = Math.max(particle.life, 0);
@@ -729,7 +787,9 @@ function animateFireworks() {
         ctx.fill();
 
         if (particle.life <= 0) {
+
             particles.splice(index, 1);
+
         }
 
     });
@@ -741,27 +801,36 @@ function animateFireworks() {
 }
 
 
+/* START CELEBRATION */
+
 function startCelebration() {
 
     document.body.classList.add("celebration");
 
-    animationRunning = true;
+    if (!animationRunning) {
 
-    animateFireworks();
+        animationRunning = true;
+
+        animateFireworks();
+
+    }
 
     let count = 0;
 
     const fireworkInterval = setInterval(() => {
 
-        const x = Math.random() * canvas.width;
-        const y = Math.random() * canvas.height * 0.65;
+        const x = Math.random() * window.innerWidth;
+
+        const y = Math.random() * window.innerHeight * 0.65;
 
         createFirework(x, y);
 
         count++;
 
         if (count >= 30) {
+
             clearInterval(fireworkInterval);
+
         }
 
     }, 350);
